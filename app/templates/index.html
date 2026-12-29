@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather-Triggered AIOps Campaign Agent</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to merchant decision</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">W</div>
+        <div>
+          <h1 class="brand-title">Weather-Triggered AIOps Campaign Agent</h1>
+          <p class="brand-sub">{{ merchant_name }} · PES-001 · Synthetic Demo</p>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <span id="mode-badge" class="badge badge-neutral" aria-live="polite">Ready to analyze</span>
+        <span id="rev-badge" class="badge badge-outline">Rev 1</span>
+        <span class="badge badge-sim">Simulation only · 0 sends</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Expired session / fatal error recovery -->
+    <section id="recovery-panel" class="card recovery-card hidden" aria-live="assertive">
+      <h2 id="recovery-title">Session unavailable</h2>
+      <p id="recovery-message">Your session expired or was cleared after a restart. Start a fresh session to continue.</p>
+      <div class="btn-row">
+        <button id="btn-recover-reset" class="btn btn-primary" type="button">Start fresh session</button>
+      </div>
+    </section>
+
+    <div id="dashboard-body">
+      <!-- Hero decision strip -->
+      <section class="card hero-card" aria-labelledby="decision-heading">
+        <div class="hero-top">
+          <div class="forecast-pill" id="forecast-pill">
+            <span id="forecast-icon" class="weather-glyph" aria-hidden="true">☁</span>
+            <div>
+              <div id="forecast-title" class="forecast-title">Rain · 14°C</div>
+              <div id="forecast-date" class="forecast-date">2026-12-29</div>
+            </div>
+          </div>
+
+          <div class="limits-strip" aria-label="Active merchant policy limits">
+            <div class="limit-item">
+              <span class="limit-label">Budget</span>
+              <strong id="limit-budget" class="tabular">Rs 50,000</strong>
+            </div>
+            <div class="limit-item">
+              <span class="limit-label">Max discount</span>
+              <strong id="limit-discount" class="tabular">25%</strong>
+            </div>
+            <div class="limit-item">
+              <span class="limit-label">Min margin</span>
+              <strong id="limit-margin" class="tabular">20%</strong>
+            </div>
+            <div class="limit-item">
+              <span class="limit-label">Regular price</span>
+              <strong id="limit-price" class="tabular">Rs 1,500</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-decision">
+          <div class="eyebrow" id="decision-eyebrow">Recommended action · Approval required</div>
+          <h2 id="decision-heading" class="decision-title">Ready to analyze tomorrow's weather event</h2>
+          <p id="decision-reason" class="decision-reason">
+            Click Analyze to inspect historical weather-linked orders, compare two costed offers within your limits, and review evidence before approving any simulation.
+          </p>
+          <div id="decision-pills" class="pill-row"></div>
+        </div>
+
+        <div class="action-bar" role="group" aria-label="Primary campaign actions">
+          <button id="btn-analyze" class="btn btn-primary" type="button">Analyze</button>
+          <button id="btn-forecast" class="btn btn-secondary" type="button">Forecast changed</button>
+          <button id="btn-reject" class="btn btn-warning" type="button" disabled>Reject &amp; revise</button>
+          <button id="btn-approve" class="btn btn-approve" type="button" disabled>Approve simulation</button>
+          <button id="btn-export-csv" class="btn btn-ghost" type="button">Download CSV</button>
+          <button id="btn-print" class="btn btn-ghost" type="button">Print summary</button>
+          <button id="btn-reset" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+
+        <!-- Interactive Merchant Controls -->
+        <details id="controls-details" class="scenario-controls">
+          <summary>Interactive Merchant Controls (budget, discount, margin, price, cost, objective, segment)</summary>
+          <form id="controls-form" class="controls-grid">
+            <label class="field">
+              <span>Budget (PKR)</span>
+              <input id="ctrl-budget" type="number" min="0" step="100" value="50000" required>
+            </label>
+            <label class="field">
+              <span>Max discount (%)</span>
+              <input id="ctrl-max-discount" type="number" min="0" max="100" step="0.5" value="25" required>
+            </label>
+            <label class="field">
+              <span>Min margin (%)</span>
+              <input id="ctrl-min-margin" type="number" min="0" max="100" step="0.5" value="20" required>
+            </label>
+            <label class="field">
+              <span>Selling price (PKR)</span>
+              <input id="ctrl-price" type="number" min="1" step="10" value="1500" required>
+            </label>
+            <label class="field">
+              <span>Unit cost (PKR)</span>
+              <input id="ctrl-cost" type="number" min="0" step="5" value="825" required>
+            </label>
+            <label class="field">
+              <span>Campaign objective</span>
+              <select id="ctrl-objective">
+                <option value="balanced">Balanced (GDG Baseline)</option>
+                <option value="maximize_profit">Maximize Profit (strict no-campaign check)</option>
+                <option value="grow_volume">Grow Customer Reach / Volume</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Target segment</span>
+              <select id="ctrl-segment">
+                <option value="auto">Auto (weather-matched)</option>
+                <option value="rainy_day_buyers">Rainy-day buyers</option>
+                <option value="sunny_day_buyers">Sunny-day buyers</option>
+                <option value="neutral">Neutral buyers</option>
+              </select>
+            </label>
+            <div class="controls-actions">
+              <button id="btn-apply-controls" class="btn btn-primary btn-sm" type="submit">Apply &amp; replan</button>
+            </div>
+          </form>
+        </details>
+
+        <details class="scenario-controls">
+          <summary>Challenge &amp; edge-case controls (timeout retry, zero budget, impossible margin, session expiry)</summary>
+          <div class="scenario-row">
+            <button id="btn-timeout" class="btn btn-sm btn-ghost" type="button">Simulate model timeout</button>
+            <button id="btn-retry" class="btn btn-sm btn-ghost" type="button">Retry analysis</button>
+            <button id="btn-zero-budget" class="btn btn-sm btn-ghost" type="button">Set zero budget (Rs 0)</button>
+            <button id="btn-impossible-margin" class="btn btn-sm btn-ghost" type="button">Set impossible margin (60%)</button>
+            <button id="btn-expire" class="btn btn-sm btn-ghost" type="button">Simulate expired session</button>
+          </div>
+        </details>
+
+        <div id="loading-bar" class="loading-bar hidden" aria-hidden="true">
+          <span class="spinner"></span>
+          <span>Running verified tools and checking policy guardrails…</span>
+        </div>
+      </section>
+
+      <!-- Approved receipt banner -->
+      <section id="receipt-panel" class="card receipt-card hidden" aria-live="polite"></section>
+
+      <!-- In-app Campaign Preview & Promo Copy -->
+      <section id="preview-panel" class="card preview-card hidden" aria-labelledby="preview-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="preview-heading">In-app campaign preview</h2>
+            <p class="section-note">Simulation-only preview — zero SMS, WhatsApp, email, or external promotions are sent.</p>
+          </div>
+          <div class="btn-row">
+            <span id="preview-mode-badge" class="badge badge-outline">Local template</span>
+            <button id="btn-gen-copy" class="btn btn-sm btn-secondary" type="button">Generate AI promo copy</button>
+          </div>
+        </div>
+        <div id="preview-body" class="preview-body"></div>
+      </section>
+
+      <!-- Gemini Merchant Assistant (English & Roman Urdu) -->
+      <section class="card assistant-card" aria-labelledby="assistant-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="assistant-heading">Gemini Merchant Assistant</h2>
+            <p class="section-note">Ask in English or Roman Urdu. Read-only grounded answers — cannot bypass approval or policy limits.</p>
+          </div>
+          <span id="assistant-mode-badge" class="badge badge-neutral">Ready</span>
+        </div>
+        <div class="prompt-chips">
+          <button type="button" class="chip-btn" data-prompt="Compare both campaigns and break-even lift.">Compare both campaigns</button>
+          <button type="button" class="chip-btn" data-prompt="Why did you select these customers?">Why these customers?</button>
+          <button type="button" class="chip-btn" data-prompt="What happens if the weather changes?">Weather change impact?</button>
+          <button type="button" class="chip-btn" data-prompt="Mera budget Rs 20,000 hai, kya karna chahiye?">Budget Rs 20,000 (Roman Urdu)</button>
+          <button type="button" class="chip-btn" data-prompt="Maximum profit with minimum discount batao.">Max profit tip</button>
+        </div>
+        <div id="assistant-messages" class="chat-log">
+          <p class="section-note">Ask a question about your budget, margin, break-even lift, weather scenario, or offers.</p>
+        </div>
+        <form id="assistant-form" class="chat-form">
+          <input id="assistant-input" type="text" maxlength="500" placeholder="Ask in English or Roman Urdu… (e.g. Compare both offers)" required>
+          <button id="btn-assistant-send" class="btn btn-primary btn-sm" type="submit">Ask Gemini</button>
+        </form>
+      </section>
+
+      <!-- Side-by-side change summary -->
+      <section id="diff-panel" class="card diff-card hidden" aria-labelledby="diff-heading">
+        <div class="section-head">
+          <h2 id="diff-heading">What changed (before vs after)</h2>
+          <span id="diff-tag" class="badge badge-outline">Revision update</span>
+        </div>
+        <div id="diff-grid" class="diff-grid"></div>
+      </section>
+
+      <!-- Audience segments + chart/table -->
+      <section class="card" aria-labelledby="segments-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="segments-heading">Weather-linked buyer groups</h2>
+            <p class="section-note" id="segments-subtitle">Join of customers.csv, sales.csv, and weather_mock.json history (separate from forecast).</p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Segment chart or table view">
+            <button id="btn-view-chart" class="toggle-btn active" type="button" aria-pressed="true">Chart</button>
+            <button id="btn-view-table" class="toggle-btn" type="button" aria-pressed="false">Table</button>
+          </div>
+        </div>
+
+        <div id="segments-empty" class="empty-state">
+          Run <strong>Analyze</strong> to classify buyers from linked sales history.
+        </div>
+
+        <div id="segments-content" class="hidden">
+          <div id="segment-cards" class="segment-grid"></div>
+          <p id="segment-runner-up" class="callout-note"></p>
+
+          <div id="segment-chart-wrap" class="chart-wrap">
+            <div class="chart-caption">Orders per observed matching-weather day per customer (ranking metric)</div>
+            <div id="segment-chart" class="svg-chart" role="img" aria-label="Comparison of orders per matching weather day per customer by segment"></div>
+          </div>
+
+          <div id="segment-table-wrap" class="table-wrap hidden">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Group</th>
+                  <th>Rank</th>
+                  <th class="num">Customers</th>
+                  <th class="num">Total Orders</th>
+                  <th class="num">Matching Orders/Day/Buyer</th>
+                  <th class="num">Sales Sum</th>
+                  <th class="num">Avg Ticket</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="segment-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparable offers -->
+      <section class="card" aria-labelledby="offers-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="offers-heading">Fair offer comparison</h2>
+            <p class="section-note">Constraints checked on the full audience before any coupon cap resize. Ranked by expected contribution, then lower reserve.</p>
+          </div>
+        </div>
+
+        <div id="offers-empty" class="empty-state">
+          Two comparable weather-specific offers will appear here after analysis.
+        </div>
+
+        <div id="offers-blockers" class="blocker-box hidden"></div>
+
+        <div id="offers-grid" class="offers-grid hidden"></div>
+        <p id="offers-runner-up" class="callout-note hidden"></p>
+
+        <div id="rejected-originals-wrap" class="rejected-wrap hidden">
+          <h3>Rejected originals evaluated under current limits</h3>
+          <p class="section-note">Never relabeled as compliant when they fail the active discount cap or margin rules.</p>
+          <div id="rejected-originals-grid" class="rejected-grid"></div>
+        </div>
+      </section>
+
+      <!-- Show the math -->
+      <section class="card" aria-labelledby="math-heading">
+        <details id="math-details">
+          <summary id="math-heading" class="details-summary">Show the math, assumptions &amp; data caveats</summary>
+          <div id="math-content" class="math-body">
+            <p class="section-note">Run Analyze to inspect exact Decimal/paisa arithmetic for both offers.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Tool receipts & activity timeline -->
+      <section class="two-col">
+        <div class="card" aria-labelledby="tools-heading">
+          <div class="section-head">
+            <h2 id="tools-heading">Agent tool receipts</h2>
+            <span id="tools-count" class="badge badge-outline">0 calls</span>
+          </div>
+          <div id="tools-list" class="log-list">
+            <p class="section-note">No tool calls recorded yet.</p>
+          </div>
+        </div>
+
+        <div class="card" aria-labelledby="timeline-heading">
+          <div class="section-head">
+            <h2 id="timeline-heading">Activity &amp; revision timeline</h2>
+            <span id="timeline-count" class="badge badge-outline">0 events</span>
+          </div>
+          <div id="timeline-list" class="log-list"></div>
+        </div>
+      </section>
+
+      <!-- Historical receipts (if any) -->
+      <section id="receipts-history-section" class="card hidden" aria-labelledby="receipts-history-heading">
+        <div class="section-head">
+          <h2 id="receipts-history-heading">Simulation receipts log</h2>
+          <span class="badge badge-sim">In-app only</span>
+        </div>
+        <div id="receipts-history-list" class="log-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Synthetic demo data only · In-memory session store resets on server restart · Never sends SMS, emails, or real promotions.</p>
+      <p id="fixture-meta" class="tabular">Fixture digest: —</p>
+    </div>
+  </footer>
+
+  <!-- Reject & Revise Dialog -->
+  <div id="reject-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="reject-modal-title">Reject proposal &amp; set tighter limits</h2>
+        <button id="btn-close-reject" class="btn-icon" type="button" aria-label="Close reject dialog">&times;</button>
+      </div>
+      <p class="section-note">Current offers will be marked rejected and checked against your new limits. The agent will generate compliant alternatives or report an honest no-plan state.</p>
+
+      <div class="preset-row">
+        <button id="btn-preset-challenge" class="btn btn-sm btn-secondary" type="button">Apply Step 3 preset: 8% cap &amp; Rs 30,000</button>
+      </div>
+
+      <form id="reject-form" class="form-grid">
+        <label class="field">
+          <span>Rejection reason</span>
+          <input id="input-reject-reason" type="text" maxlength="250" value="Discount too high and budget too large; propose tighter options." required>
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>New max discount (%)</span>
+            <input id="input-max-discount" type="number" min="0" max="100" step="0.5" value="8" required>
+          </label>
+          <label class="field">
+            <span>New budget (PKR)</span>
+            <input id="input-budget" type="number" min="0" step="100" value="30000" required>
+          </label>
+          <label class="field">
+            <span>Min margin (%)</span>
+            <input id="input-min-margin" type="number" min="0" max="100" step="0.5" value="20" required>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-cancel-reject" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="btn-submit-reject" class="btn btn-warning" type="submit">Reject &amp; generate revised offers</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drill-down Modal -->
+  <div id="drilldown-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drilldown-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="drilldown-title">Source sales evidence</h2>
+          <p id="drilldown-sub" class="section-note"></p>
+        </div>
+        <button id="btn-close-drilldown" class="btn-icon" type="button" aria-label="Close drill-down dialog">&times;</button>
+      </div>
+      <div id="drilldown-dates" class="pill-row"></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sale ID</th>
+              <th>Customer ID</th>
+              <th>Area</th>
+              <th>Date</th>
+              <th>Item</th>
+              <th class="num">Amount</th>
+              <th>Weather</th>
+            </tr>
+          </thead>
+          <tbody id="drilldown-tbody"></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <span id="drilldown-page-info" class="section-note"></span>
+        <div class="btn-row">
+          <button id="btn-dd-prev" class="btn btn-sm btn-ghost" type="button">Previous</button>
+          <button id="btn-dd-next" class="btn btn-sm btn-ghost" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

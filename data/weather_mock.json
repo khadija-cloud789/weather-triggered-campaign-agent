@@ -1,0 +1,94 @@
+{
+  "history": [
+    {
+      "date": "2026-12-01",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-02",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-03",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-04",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-05",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-06",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-07",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-08",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-09",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-10",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-11",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-12",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-13",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-14",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-15",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-16",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-17",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-18",
+      "condition": "sunny"
+    },
+    {
+      "date": "2026-12-19",
+      "condition": "rain"
+    },
+    {
+      "date": "2026-12-20",
+      "condition": "sunny"
+    }
+  ],
+  "forecast": {
+    "date": "2026-12-29",
+    "condition": "rain",
+    "temp_c": 14
+  },
+  "replacement": {
+    "date": "2026-12-29",
+    "condition": "sunny",
+    "temp_c": 26
+  }
+}

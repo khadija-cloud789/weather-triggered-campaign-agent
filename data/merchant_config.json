@@ -1,0 +1,10 @@
+{
+  "merchant_id": "PES-001",
+  "merchant_name": "Chai Khana & Co. (fictional)",
+  "budget_pkr": 50000,
+  "max_discount_pct": 25,
+  "min_margin_pct": 20,
+  "regular_price_pkr": 1500,
+  "base_cost_pkr": 825,
+  "bundle_extra_cost_pkr": 30
+}
