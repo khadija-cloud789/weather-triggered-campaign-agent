@@ -145,4 +145,4 @@ git push -u origin main
 
 ## 15. Links
 - **Verified Live Application URL:** `https://weather-campaign-agent-497443113484.asia-south1.run.app` (Project: `gdp-event-voroc6`, Revision: `weather-campaign-agent-00001-l5s`, Region: `asia-south1`, Model: `gemini-3-flash-preview` via Vertex AI ADC — verified **`Gemini Live`** on Rain, Sunny, Reject/Revise & Promo Copy; old project `gdp-event-t25jlj` preserved as historical record)
-- **Demo Video Link:** *Pending P7 recording (see [DEMO_SCRIPT.md](DEMO_SCRIPT.md))*
+- **Demo Video Link:** https://drive.google.com/file/d/1GHxcciIEhJ7OzDwF5UrHuE6DP27pzAJt/view?usp=drivesdk (see [DEMO_SCRIPT.md](DEMO_SCRIPT.md))

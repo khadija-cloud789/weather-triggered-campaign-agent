@@ -12,8 +12,8 @@ A Peshawar café agent uses mock forecasts and purchase history to recommend a w
 ## Verification & Submission Links
 - **Google Cloud Project ID:** `gdp-event-voroc6` *(Project Number: `497443113484`, billing: `014CB1-BDE758-A17373` — GDP Event Credit)*
 - **Live Application URL:** `https://weather-campaign-agent-497443113484.asia-south1.run.app` *(Revision: `weather-campaign-agent-00001-l5s`, Region: `asia-south1`, Model: `gemini-3-flash-preview`)*
-- **GitHub Repository:** *Pending P7 public repo push (`weather-triggered-campaign-agent`)*
-- **Demo Video Link:** *Pending P7 150s Cloud Run recording*
+- **GitHub Repository:** https://github.com/khadija-cloud789/weather-triggered-campaign-agent *(Public)*
+- **Demo Video Link:** https://drive.google.com/file/d/1GHxcciIEhJ7OzDwF5UrHuE6DP27pzAJt/view?usp=drivesdk
 - **Screenshot ZIP:** `BuildSprint_Khadija_Category2.zip` *(folder prepared at `E:\BuildSprint_Khadija_Category2\`, awaiting P0/P4/P6 full-screen OS-clock captures)*
 
 ## Official Submission Form
