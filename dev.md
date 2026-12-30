@@ -60,11 +60,11 @@ Scoring is agent quality 30, usefulness 25, working deployment 25, experience an
 - 115–135s. Approve once and show the in-app receipt.
 - 135–150s. Show live deployment evidence and README test results.
 
-Take at least eight numbered full-screen screenshots with date and time visible. Capture every listed item even if this takes more than eight. Hide secrets. Main folder BuildSprint_AmanUlHaq_Category2 must contain:
+Take at least eight numbered full-screen screenshots with date and time visible. Capture every listed item even if this takes more than eight. Hide secrets. Main folder BuildSprint_KhadijaGhous_Category2 must contain:
 
 - 1-credits — each Active credit and linked project
 - 2-build — first prompt, two progress stages and a real issue fixed in Antigravity
 - 3-deploy — Cloud Run service with project ID and URL, Agent Platform API requests
 - 4-app — live URL and scenario results including changed forecast and revised approval
 
-Compress this evidence folder as BuildSprint_AmanUlHaq_Category2.zip under 50 MB and reopen to check it. Keep it separate from the starter ZIP. Test public GitHub and video links in Incognito. Submit via [Participant Guide form](https://forms.gle/EBEnu8HrQ31TpGiS9) signed into Google. Include name, registered email, Category 2, title, two sentences from bran.md, Antigravity, project ID, app URL, public repo with README results, video link and screenshot ZIP. Save confirmation.
+Compress this evidence folder as BuildSprint_KhadijaGhous_Category2.zip under 50 MB and reopen to check it. Keep it separate from the starter ZIP. Test public GitHub and video links in Incognito. Submit via [Participant Guide form](https://forms.gle/EBEnu8HrQ31TpGiS9) signed into Google. Include name, registered email, Category 2, title, two sentences from bran.md, Antigravity, project ID, app URL, public repo with README results, video link and screenshot ZIP. Save confirmation.
